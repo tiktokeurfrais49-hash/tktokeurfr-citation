@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Générateur de Citations</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.box {
+    background: #222;
+    padding: 30px;
+    border-radius: 15px;
+    width: 60%;
+    margin: auto;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #00c853;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #00e676;
+}
+
+#citation {
+    font-size: 22px;
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🔥 Générateur de Citations</h1>
+
+    <div id="citation">Clique pour générer une citation</div>
+
+    <button onclick="generate()">Générer</button>
+    <button onclick="copyCitation()">📋 Copier</button>
+</div>
+
+<script>
+const citations = [
+    "Le succès appartient à ceux qui n’abandonnent jamais.",
+    "Travaille en silence, laisse le résultat faire le bruit.",
+    "Chaque jour est une nouvelle chance de changer ta vie.",
+    "La discipline bat le talent quand le talent ne travaille pas.",
+    "Ne rêve pas ta vie, vis tes rêves.",
+    "Ce n’est pas la vitesse qui compte, mais la direction.",
+    "Les échecs préparent les victoires."
+];
+
+const emojis = ["🔥","💡","🚀","⚡","🎯"];
+
+let currentCitation = "";
+
+function generate() {
+    let c = citations[Math.floor(Math.random() * citations.length)];
+    let e = emojis[Math.floor(Math.random() * emojis.length)];
+
+    currentCitation = e + " " + c + " " + e;
+
+    document.getElementById("citation").innerText = currentCitation;
+}
+
+function copyCitation() {
+    if (!currentCitation) return;
+
+    navigator.clipboard.writeText(currentCitation);
+    alert("Citation copiée !");
+}
+</script>
+
+</body>
+</html>
